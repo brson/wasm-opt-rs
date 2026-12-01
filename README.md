@@ -54,7 +54,9 @@ cargo build && cargo test
 
 ## Toolchain requirements
 
-Requires Rust 1.48+ and a C++ compiler with C++20 support.
+Requires a C++ compiler with C++20 support. The crates' own code builds with
+Rust 1.48, but current versions of their dependencies require a newer Rust.
+Building on old toolchains requires pinning old dependency versions.
 It does not require CMake or other C++ build tools.
 
 ## Limitations
