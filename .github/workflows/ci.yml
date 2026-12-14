@@ -71,6 +71,16 @@ jobs:
           sudo apt-get update
           sudo apt-get install gcc g++
 
+      # The standalone LLVM on the runner image can lag behind the
+      # version required by the MSVC STL, so use the clang-cl that
+      # ships with Visual Studio, which always matches its STL.
+      - if: matrix.c-compiler == 'clang-cl'
+        name: Use Visual Studio's bundled clang-cl
+        shell: bash
+        run: |
+          vs=$("/c/Program Files (x86)/Microsoft Visual Studio/Installer/vswhere.exe" -latest -property installationPath)
+          echo "$vs\\VC\\Tools\\Llvm\\x64\\bin" >> "$GITHUB_PATH"
+
       - uses: dtolnay/rust-toolchain@v1
         with:
           toolchain: ${{ matrix.rust }}
